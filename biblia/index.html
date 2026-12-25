@@ -98,10 +98,11 @@ button.pill{min-height:36px;padding:4px 14px;font-size:.74rem;font-weight:500;co
 .bar{height:8px;border-radius:9px;background:var(--trilho);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .6s}
 .bl{display:flex;justify-content:space-between;font-size:.8rem;margin:14px 0 7px}.bl:first-child{margin-top:0}.bl span:last-child{color:var(--t2)}
 .mapa{display:grid;gap:4px}.mapa div{display:grid;grid-template-columns:28px repeat(31,1fr);gap:2px;align-items:center}.mapa span{font-size:.58rem;color:var(--t2)}.mapa i{aspect-ratio:1;border-radius:2px;background:var(--trilho)}.mapa .ok{background:var(--ac)}.mapa .hj{box-shadow:0 0 0 1.5px var(--texto)}
-.livros{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.livro{position:relative;aspect-ratio:1;border-radius:10px;background:var(--cartao);border:1px solid var(--linha);overflow:hidden;font-size:.8rem;font-weight:500;color:var(--texto)}
-.livro i{position:absolute;left:0;right:0;bottom:0;background:var(--ac);opacity:.34;transition:height .6s}.livro.ok i{opacity:1}.livro.ok{color:var(--sac);font-weight:900;border-color:var(--ac)}.livro b{position:relative;font-weight:inherit}
-.det{min-height:1.5em;font-size:.8rem;color:var(--t2);margin-top:10px}
+/* ranking */
+.rk{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 12px;border-radius:14px}.rk.eu{background:var(--cartao2)}.rk .ps{flex:none;width:32px;text-align:center;font-size:1.05rem;font-weight:900;color:var(--t2)}.rk.top .ps{color:var(--ac);font-size:1.35rem}
+.rk .av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--trilho);display:grid;place-items:center;font-size:.82rem;font-weight:900;font-style:normal}.rk.top .av{background:var(--cor);color:#0B0B0B}
+.rk .nm{flex:1;min-width:0}.rk .nm b{display:block;font-size:.95rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk .bar{height:5px;margin-top:6px}.rk .ds{flex:none;text-align:right;font-size:1.15rem;font-weight:900;line-height:1.1}.rk .ds small{display:block;font-size:.66rem;font-weight:400;color:var(--t2)}
+.rk-l{padding:8px 6px}.rk-v p{font-size:.9rem;line-height:1.5;color:var(--t2);margin:6px 0 16px}.rk-v h4{margin:0;font-size:1.2rem;font-weight:900;letter-spacing:-.02em}.rk-s{font-size:.74rem;line-height:1.5;color:var(--t2);padding:4px 0}
 .marcos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.marco{border:1px solid var(--linha);border-radius:14px;padding:14px 8px;text-align:center;font-size:.72rem;line-height:1.3;color:var(--t2)}.marco b{display:block;font-size:1.3rem;font-weight:900;letter-spacing:-.03em;margin-bottom:4px}.marco.ok{border-color:var(--ac);color:var(--texto)}.marco.ok b{color:var(--ac)}
 /* Eu */
 .campo{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--linha);border-radius:12px;background:var(--cartao);font-size:.92rem}
@@ -177,7 +178,7 @@ pintar();MQ.addEventListener("change",pintar)</script>
 </section>
 <section class="view" id="v-prog"><h2 class="tit">Meu progresso</h2><p class="sub">Cada dia lido conta, mesmo fora da data.</p><div id="prog"></div></section>
 <section class="view" id="v-eu">
-  <h2 class="tit">Eu</h2><p class="sub">Suas anotações e ajustes. Tudo fica só neste aparelho.</p>
+  <h2 class="tit">Eu</h2><p class="sub">Suas anotações e ajustes ficam só neste aparelho.</p>
   <div class="warn" id="warn" hidden>Este navegador não está guardando o progresso. Abra o link no Safari ou no Chrome.</div>
   <div class="card lista">
     <button class="item" id="open-inst" type="button"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span><b>Instalar no celular</b><small>Abre como aplicativo, direto da tela inicial</small></span></button>
@@ -187,7 +188,7 @@ pintar();MQ.addEventListener("change",pintar)</script>
   <h3 class="rot">Aparência</h3><div class="seg" id="seg" role="group" aria-label="Aparência"><button type="button" data-tema="auto">Automático</button><button type="button" data-tema="claro">Claro</button><button type="button" data-tema="escuro">Escuro</button></div>
   <label class="rot" for="bible">Versão da Bíblia</label><select class="campo" id="bible"></select>
   <h3 class="rot">Minhas anotações</h3><div id="notas"></div>
-  <p class="fim"><span id="credito"></span>O texto da Bíblia é carregado pela internet a cada leitura. Ninguém da igreja vê o que você marca ou escreve.</p>
+  <p class="fim"><span id="credito"></span>O texto da Bíblia é carregado pela internet a cada leitura. Ninguém vê o que você escreve. Seu progresso só aparece para outras pessoas se você entrar no ranking.</p>
 </section>
 </main>
 <nav aria-label="Telas">
@@ -213,6 +214,10 @@ pintar();MQ.addEventListener("change",pintar)</script>
   <label for="rem-time">Horário</label><input type="time" id="rem-time">
   <a class="btn" id="gcal" target="_blank" rel="noopener">Adicionar ao Google Agenda</a><button class="btn vazado" id="ics" type="button">Usar outro calendário</button>
   <p>Em outro calendário, cada evento já vem com a leitura do dia.</p><div class="msg" id="c-msg" role="status"></div><button class="lk" data-fecha type="button">Fechar</button></div></div>
+<div class="veil" id="rveil" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="r-t">
+  <h3 id="r-t"></h3><p>Quem entrou no ranking deste plano vai ver seu nome e quantos dias você leu. Suas anotações não aparecem para ninguém.</p>
+  <label for="r-nome">Seu nome no ranking</label><input class="campo" id="r-nome" maxlength="30" autocomplete="name" placeholder="Nome e sobrenome"><div class="msg" id="r-msg" role="status"></div>
+  <button class="btn" id="r-ok" type="button"></button><div class="acoes"><button class="lk" id="r-sair" type="button">Sair do ranking</button><button class="lk" data-fecha type="button">Fechar</button></div></div></div>
 <div class="veil" id="iveil" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="i-t">
   <h3 id="i-t">Instalar no celular</h3><p><b>iPhone:</b> abra este link no Safari, toque em Compartilhar e em Adicionar à Tela de Início.</p><p><b>Android:</b> abra no Chrome, toque nos três pontos e em Instalar app.</p>
   <p>No iPhone, o app instalado não enxerga o que foi marcado no Safari. Instale antes de começar. Se já marcou dias, copie o código em Backup e restaure dentro do app.</p><button class="btn" data-fecha type="button">Entendi</button></div></div>
@@ -269,7 +274,7 @@ const KEY=CFG.chave+".done";
 let storageOk=true;
 try{localStorage.setItem(CFG.chave+".t","1");localStorage.removeItem(CFG.chave+".t");}catch(e){storageOk=false;}
 function load(){const s=new Set();try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(v))v.forEach(n=>{if(Number.isInteger(n)&&n>=1&&n<=N)s.add(n)});}catch(e){}return s}
-function save(){try{localStorage.setItem(KEY,JSON.stringify([...done].sort((a,b)=>a-b)));}catch(e){storageOk=false;$("warn").hidden=false;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...done].sort((a,b)=>a-b)));}catch(e){storageOk=false;$("warn").hidden=false;}avisar()}
 const $=id=>document.getElementById(id);
 const done=load();
 const NKEY=CFG.chave+".notes";
@@ -280,24 +285,26 @@ function saveNotes(n){try{const st=loadNotes();if(n==null){localStorage.setItem(
   for(const k in st){if(!(k in notes))notes[k]=st[k]}}catch(e){storageOk=false;$("warn").hidden=false}}
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+const RANK="https://script.google.com/macros/s/AKfycbyuRziWUd03O4kIh7J8a-pHh_qmgVcqINY7thrHqT5yiNBi2_8m1Z2XCLBSeVM9LTQyFw/exec",RK=CFG.chave+".rank";let rk=null;try{const v=JSON.parse(localStorage.getItem(RK)||"null");if(v&&/^[0-9a-f]{32}$/.test(v.id)&&typeof v.nome==="string")rk={id:v.id,nome:v.nome,lista:Array.isArray(v.lista)?v.lista:null}}catch(e){}
+const gravaRk=()=>{try{rk?localStorage.setItem(RK,JSON.stringify(rk)):localStorage.removeItem(RK)}catch(e){}};
 /* ---------- código de backup: N bits (+ anotações) em base64 ---------- */
 const b64u=t=>btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 function unb64u(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return atob(t)}
 const toBin=str=>{let r="";new TextEncoder().encode(str).forEach(x=>{r+=String.fromCharCode(x)});return r};
 const fromBin=bin=>new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)));
-function encode(){const b=new Uint8Array(NB);done.forEach(n=>{b[(n-1)>>3]|=1<<((n-1)&7)});let s="";b.forEach(x=>{s+=String.fromCharCode(x)});let c=PRE+"-"+b64u(s);if(Object.keys(notes).length)c+="."+b64u(toBin(JSON.stringify(notes)));return c}
+function encode(){const b=new Uint8Array(NB);done.forEach(n=>{b[(n-1)>>3]|=1<<((n-1)&7)});let s="";b.forEach(x=>{s+=String.fromCharCode(x)});let c=PRE+"-"+b64u(s);if(Object.keys(notes).length||rk)c+="."+b64u(toBin(JSON.stringify(rk?{...notes,r:[rk.id,rk.nome]}:notes)));return c}
 function decode(text){
   const m=new RegExp("^"+PRE+"-([A-Za-z0-9_-]+)(?:\\.([A-Za-z0-9_-]+))?$").exec((text||"").replace(/\s+/g,""));if(!m)return null;
   try{const s=unb64u(m[1]);if(s.length!==NB)return null;const d=new Set();for(let n=1;n<=N;n++){if(s.charCodeAt((n-1)>>3)&(1<<((n-1)&7)))d.add(n)}
-    const nt={};if(m[2]){const v=JSON.parse(fromBin(unb64u(m[2])));for(const k in v){const n=+k;if(Number.isInteger(n)&&n>=1&&n<=N&&typeof v[k]==="string"&&v[k].trim())nt[n]=v[k].slice(0,5000)}}
-    return{days:d,notes:nt}}catch(e){return null}}
+    const nt={};let rank=null;if(m[2]){const v=JSON.parse(fromBin(unb64u(m[2])));if(Array.isArray(v.r)&&/^[0-9a-f]{32}$/.test(v.r[0])&&typeof v.r[1]==="string")rank={id:v.r[0],nome:v.r[1].slice(0,30),lista:null};for(const k in v){const n=+k;if(Number.isInteger(n)&&n>=1&&n<=N&&typeof v[k]==="string"&&v[k].trim())nt[n]=v[k].slice(0,5000)}}
+    return{days:d,notes:nt,rank}}catch(e){return null}}
 
 /* ---------- hoje ---------- */
 function todayN(){const t=new Date(),y=t.getFullYear();if(y<2027)return 0;if(y>2027)return END;return Math.min(END,Math.round((Date.UTC(y,t.getMonth(),t.getDate())-Date.UTC(y,0,1))/864e5)+1)}
 /* ---------- estado da tela ---------- */
 let tn=todayN(),inYear=tn>=1&&tn<=N;
 const defSel=()=>Math.max(1,Math.min(N,tn));
-let sel=defSel(),mes=days[sel-1].m,tela="hoje",livroSel="";
+let sel=defSel(),mes=days[sel-1].m,tela="hoje";
 function behind(){if(tn<=1)return 0;const lim=Math.min(tn-1,N);let c=0;for(let n=1;n<=lim;n++)if(!done.has(n))c++;return c}
 function streak(){if(!inYear&&tn!==END)return 0;let i=tn===END?N:(done.has(tn)?tn:tn-1),s=0;while(i>=1&&done.has(i)){s++;i--}return s}
 const ic=(d,e="")=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"'+e+'><path d="'+d+'"/></svg>';
@@ -311,7 +318,6 @@ const CAPS={};LIVROS.forEach(l=>CAPS[l]={});
 days.forEach(x=>x.r.forEach(t=>{const p=parseRef(t),l=(p.num?"I".repeat(p.num)+" ":"")+p.ab,m=/^(\d+)(?::\d+)?(?:-(\d+)(:\d+)?)?$/.exec(p.rest||"1");
   const a=+m[1],z=m[3]||(m[2]&&!p.rest.includes(":"))?+m[2]:a;for(let c=a;c<=z;c++)(CAPS[l][c]=CAPS[l][c]||[]).push(x.n)}));
 const nomeLivro=l=>{const p=parseRef(l);return(p.num?p.num+" ":"")+(l==="Sl"?"Salmos":LIVRO[p.ab])};
-const curto=l=>{const p=parseRef(l);return(p.num||"")+p.ab};
 function lidos(l){const c=Object.values(CAPS[l]);return[c.filter(d=>d.every(n=>done.has(n))).length,c.length]}
 function melhor(){let b=0,s=0;for(let n=1;n<=N;n++){s=done.has(n)?s+1:0;if(s>b)b=s}return b}
 function soma(ls){let a=0,b=0;ls.forEach(l=>{const r=lidos(l);a+=r[0];b+=r[1]});return[a,b]}
@@ -360,16 +366,14 @@ function plano(){
 }
 function grupo(ls){return ls.every(l=>{const r=lidos(l);return r[0]===r[1]})}
 function marcos(){const c=done.size,f=(q)=>c>=Math.ceil(N*q);return[["7","dias lidos",c>=7],["30","dias lidos",c>=30],["100","dias lidos",c>=100],["5","livros do Pentateuco",grupo(AT.slice(0,5))],["4","Evangelhos",grupo(NT.slice(0,4))],["150","Salmos",grupo(["Sl"])],["25%","do plano",f(.25)],["50%","do plano",f(.5)],["100%","Bíblia inteira",c===N]]}
-function detalhe(){if(!livroSel)return"Toque em um livro para ver os capítulos.";const r=lidos(livroSel);return nomeLivro(livroSel)+": "+r[0]+" de "+pl(r[1],"capítulo","capítulos")}
 function prog(){
   const t=soma(LIVROS),a=soma(AT),n=soma(NT),lv=LIVROS.filter(l=>grupo([l])).length;
-  const g=ls=>'<div class="livros">'+ls.map(l=>{const r=lidos(l),p=r[0]/r[1];return'<button type="button" class="livro'+(p===1?" ok":"")+'" data-livro="'+l+'" aria-label="'+nomeLivro(l)+', '+r[0]+' de '+r[1]+' capítulos"><i style="height:'+p*100+'%"></i><b>'+curto(l)+'</b></button>'}).join("")+'</div>';
   const barra=(nm,r)=>'<div class="bl"><span>'+nm+'</span><span>'+r[0]+' de '+r[1]+' capítulos</span></div><div class="bar"><i style="width:'+r[0]/r[1]*100+'%"></i></div>';
   $("prog").innerHTML='<div class="bento"><div class="card larg"><div class="gig">'+pct(done.size,N)+'<small>%</small></div><p class="sub" style="margin:10px 0 0">do plano · '+done.size+' de '+N+' dias lidos</p></div>'+
    '<div class="card"><div class="num">'+lv+'<small> de 66</small></div><p>livros concluídos</p></div><div class="card"><div class="num">'+t[0]+'</div><p>capítulos lidos</p></div><div class="card"><div class="num">'+streak()+'</div><p>dias seguidos agora</p></div><div class="card"><div class="num">'+melhor()+'</div><p>maior sequência</p></div>'+
    '<div class="card larg">'+barra("Antigo Testamento",a)+barra("Novo Testamento",n)+'</div></div>'+
    '<h3 class="rot">Mapa do plano</h3><div class="card"><div class="mapa" role="img" aria-label="'+done.size+' de '+N+' dias lidos">'+byMonth.map((arr,m)=>'<div><span>'+ABR[m]+'</span>'+arr.map(x=>'<i class="'+(done.has(x.n)?"ok ":"")+(x.n===tn?"hj":"")+'"></i>').join("")+'</div>').join("")+'</div></div>'+
-   '<h3 class="rot">Antigo Testamento</h3>'+g(AT)+'<h3 class="rot">Novo Testamento</h3>'+g(NT)+'<p class="det" id="det" role="status">'+detalhe()+'</p>'+
+   (RANK?'<h3 class="rot" id="rankT">Ranking</h3><div id="rank">'+ranking()+'</div>':"")+
    '<h3 class="rot">Marcos</h3><div class="marcos">'+marcos().map(m=>'<div class="marco'+(m[2]?" ok":"")+'"><b>'+m[0]+'</b>'+m[1]+(m[2]?"":'<span style="position:absolute;clip-path:inset(50%)">, ainda não</span>')+'</div>').join("")+'</div>'+
    '<button class="btn" id="compartilhar" type="button" style="margin-top:22px">Compartilhar meu progresso</button>';
 }
@@ -442,6 +446,38 @@ function mudarVersao(v){bible=v;try{localStorage.setItem(BKEY,v)}catch(e){}$("bi
 $("l-x").addEventListener("click",fecharLeitor);$("l-prox").addEventListener("click",avancar);$("l-ant").addEventListener("click",()=>abrirLeitura(LE.n,LE.i-1));
 $("l-menos").addEventListener("click",()=>mudarLetra(-2));$("l-mais").addEventListener("click",()=>mudarLetra(2));$("l-ver").addEventListener("change",()=>mudarVersao($("l-ver").value));
 
+/* ---------- ranking (só para quem escolhe entrar; um por plano) ---------- */
+const falar=async(acao,x={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
+  /* texto simples evita a consulta prévia do navegador, que o Apps Script não responde */
+  try{const r=await fetch(RANK,{method:"POST",body:JSON.stringify({acao,plano:ATUAL,id:rk&&rk.id,dias:done.size,...x}),signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
+let rkT=0,rkVai=false,rkDeNovo=false,rkErro=false,rkTodos=false;
+function avisar(){if(!RANK||!rk)return;clearTimeout(rkT);rkT=setTimeout(sincronizar,1200)}
+const pintaRk=()=>{const e=$("rank");if(e)e.innerHTML=ranking()};
+async function sincronizar(){
+  if(!RANK||!rk)return;if(rkVai){rkDeNovo=true;return}rkVai=true;const id=rk.id;
+  try{const r=await falar("ver");if(rk&&rk.id===id){rkErro=!r.ok&&r.erro!=="fora";if(r.ok)rk.lista=r.lista;else if(r.erro==="fora"){rk=null;toast("Você não está mais no ranking")}gravaRk()}}catch(e){rkErro=true}
+  rkVai=false;pintaRk();if(rkDeNovo){rkDeNovo=false;sincronizar()}}
+const iniciais=t=>{const p=t.split(" ").filter(Boolean);return((p[0]||"?")[0]+(p.length>1?p[p.length-1][0]:"")).toUpperCase()};
+const linhaRk=x=>'<div class="rk'+(x.eu?" eu":"")+(x.pos<4&&x.dias?" top":"")+'" role="listitem"><span class="ps">'+x.pos+'</span><i class="av" aria-hidden="true">'+esc(iniciais(x.nome))+'</i><div class="nm"><b>'+esc(x.nome)+(x.eu?" (você)":"")+'</b><div class="bar" aria-hidden="true"><i style="width:'+x.dias/N*100+'%"></i></div></div><div class="ds">'+x.dias+'<small>'+(x.dias===1?"dia lido":"dias lidos")+'</small></div></div>';
+function ranking(){
+  if(!rk)return'<div class="card rk-v"><h4>Leia junto com a igreja</h4><p>Entre no ranking para acompanhar quem está fazendo o plano '+CFG.evento+'. É opcional: seu progresso funciona igual sem ele.</p><button class="btn" type="button" id="rkEntrar">Entrar no ranking</button></div>';
+  const l=rk.lista,av=rkErro?'<p class="rk-s">Não consegui atualizar agora. Seus dias lidos estão salvos e entram no ranking quando a conexão voltar.</p>':"";
+  if(!l)return'<div class="card">'+(av||'<p class="rk-s">Carregando o ranking.</p>')+'<button class="btn vazado" type="button" id="rkAtualizar">Atualizar</button></div>';
+  const v=rkTodos?l:l.slice(0,10),eu=l.find(x=>x.eu);
+  return'<div class="card rk-l"><div role="list">'+v.map(linhaRk).join("")+(eu&&!v.includes(eu)?linhaRk(eu):"")+'</div></div>'+av+
+    (l.length>10?'<button class="btn vazado" type="button" id="rkTodos">'+(rkTodos?"Mostrar só os 10 primeiros":"Ver todos ("+l.length+")")+'</button>':"")+
+    '<div class="acoes"><button class="lk" type="button" id="rkAtualizar">Atualizar</button><button class="lk" type="button" id="rkEditar">Mudar nome ou sair</button></div>'}
+const msgRk=(t,e)=>{$("r-msg").textContent=t;$("r-msg").className="msg"+(e?" err":"")};
+function abrirRk(){$("r-t").textContent=rk?"Seu nome no ranking":"Entrar no ranking";$("r-ok").textContent=rk?"Salvar nome":"Entrar";$("r-sair").hidden=!rk;$("r-nome").value=rk?rk.nome:"";msgRk("");abrir("rveil","r-nome")}
+async function noRk(f){$("r-ok").disabled=$("r-sair").disabled=true;msgRk("Só um instante.");try{await f()}catch(e){msgRk(navigator.onLine?"Não consegui falar com o ranking. Tente de novo.":"Você está sem internet. Conecte e tente de novo.",1)}$("r-ok").disabled=$("r-sair").disabled=false}
+$("r-ok").addEventListener("click",()=>{const nome=$("r-nome").value.replace(/\s+/g," ").trim();if(nome.length<2){msgRk("Escreva seu nome.",1);return}
+  noRk(async()=>{const id=rk?rk.id:[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join(""),novo=!rk;
+    const r=await falar("entrar",{id,nome});if(!r.ok){msgRk(r.erro==="nome"?"Escreva um nome válido.":"O ranking não aceitou agora. Tente de novo.",1);return}
+    const eu=r.lista.find(x=>x.eu);rk={id,nome:eu?eu.nome:nome,lista:r.lista};rkErro=false;gravaRk();fechar();toast(novo?"Você entrou no ranking":"Nome atualizado")})});
+$("r-nome").addEventListener("keydown",e=>{if(e.key==="Enter")$("r-ok").click()});
+$("r-sair").addEventListener("click",()=>noRk(async()=>{const r=await falar("sair");if(!r.ok&&r.erro!=="fora")throw 0;rk=null;gravaRk();fechar();toast("Você saiu do ranking")}));
+addEventListener("online",()=>sincronizar());
+
 /* ---------- cartão para compartilhar (não leva anotações) ---------- */
 async function cartao(){
   await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);
@@ -463,7 +499,7 @@ async function entregar(blob,nome){
   const l=document.createElement("a");l.href=URL.createObjectURL(blob);l.download=nome;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),6e4);return true}
 
 /* ---------- anotações e janelas ---------- */
-let curNote=0;const SHEETS=["veil","nveil","cveil","iveil","fveil"];let volta=null;
+let curNote=0;const SHEETS=["veil","nveil","cveil","iveil","rveil","fveil"];let volta=null;
 function gravaNota(){if(!curNote)return;const v=$("note-in").value;if(v.trim())notes[curNote]=v.slice(0,5000);else delete notes[curNote];saveNotes(curNote)}
 function abrir(id,f){volta=document.activeElement;$(id).hidden=false;if(f)$(f).focus()}
 function fechar(){gravaNota();curNote=0;SHEETS.forEach(i=>$(i).hidden=true);const r=$("main").scrollTop;render();$("main").scrollTop=r;if(volta&&volta.isConnected)volta.focus({preventScroll:true})}
@@ -474,7 +510,7 @@ SHEETS.forEach(i=>$(i).addEventListener("click",e=>{if(e.target===$(i)||e.target
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(SHEETS.some(i=>!$(i).hidden))fechar();else fecharLeitor()});
 document.addEventListener("click",async e=>{
   const q=s=>e.target.closest(s);let b;
-  if(b=q("nav button")){ir(b.dataset.v);return}
+  if(b=q("nav button")){ir(b.dataset.v);if(b.dataset.v==="prog")sincronizar();return}
   if(b=q("[data-tema]")){tema=b.dataset.tema;try{localStorage.setItem(TK,tema)}catch(e){}pintar();eu();return}
   if(b=q("[data-plano]")){escolher(b.dataset.plano);return}
   if(b=q("[data-ler]")){const[n,i]=b.dataset.ler.split("-").map(Number);abrirLeitura(n,i);return}
@@ -486,7 +522,9 @@ document.addEventListener("click",async e=>{
   if(b=q("[data-note]")){abrirNota(+b.dataset.note);return}
   if(b=q("[data-mes]")){mes+=+b.dataset.mes;plano();return}
   if(b=q("[data-dia]")){sel=+b.dataset.dia;mes=days[sel-1].m;const r=$("main").scrollTop;render();$("main").scrollTop=r;if(b.closest(".rec"))$("dia").scrollIntoView({block:"start",behavior:"smooth"});return}
-  if(b=q("[data-livro]")){livroSel=b.dataset.livro;$("det").textContent=detalhe();toast(detalhe());return}
+  if(q("#rkEntrar")||q("#rkEditar")){abrirRk();return}
+  if(q("#rkAtualizar")){toast("Atualizando");sincronizar();return}
+  if(q("#rkTodos")){rkTodos=!rkTodos;pintaRk();return}
   if(q("#trocar")){mostrarEscolha();$("escolha").scrollTop=0;$("e-l").firstChild.focus();return}
   if(q("#irRec")){ir("plano");$("recT").scrollIntoView();return}
   if(b=q("#compartilhar")){b.disabled=true;try{if(await entregar(await cartao(),"meu-progresso.png"))toast("Imagem baixada")}catch(x){toast("Não consegui gerar a imagem")}b.disabled=false}
@@ -499,7 +537,7 @@ $("open-backup").addEventListener("click",()=>{atualizaCod();$("code-in").value=
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("code-out").value);setMsg("Código copiado.")}catch(e){$("code-out").select();setMsg("Selecionei o código. Use Copiar no menu do celular.")}});
 $("copy-notes").addEventListener("click",async()=>{const t=Object.keys(notes).map(Number).sort((a,b)=>a-b).map(n=>{const x=days[n-1];return pad(x.d)+"/"+pad(x.m+1)+" · "+x.r.join(" · ")+"\n"+notes[n]}).join("\n\n");try{await navigator.clipboard.writeText(t);setMsg("Anotações copiadas.")}catch(e){setMsg("Não consegui copiar.","err")}});
 $("restore").addEventListener("click",()=>{const g=decode($("code-in").value);if(!g){const o=Object.values(PLANOS).find(p=>p.prefixo!==PRE&&$("code-in").value.trim().startsWith(p.prefixo+"-"));if(o){setMsg("Este código é do plano "+o.evento+". Troque de plano na aba Planos e restaure lá.","err");return}setMsg("Código inválido. Cole o código inteiro, que começa com "+PRE+"-.","err");return}
-  g.days.forEach(n=>done.add(n));for(const k in g.notes)if(!notes[k])notes[k]=g.notes[k];save();saveNotes();atualizaCod();$("code-in").value="";setMsg("Restaurado: "+pl(done.size,"dia lido","dias lidos")+".")});
+  g.days.forEach(n=>done.add(n));for(const k in g.notes)if(!notes[k])notes[k]=g.notes[k];if(g.rank&&!rk){rk=g.rank;gravaRk()}save();saveNotes();atualizaCod();$("code-in").value="";setMsg("Restaurado: "+pl(done.size,"dia lido","dias lidos")+".")});
 let armado=0;$("wipe").addEventListener("click",()=>{const b=$("wipe");if(!armado){armado=setTimeout(()=>{armado=0;b.textContent="Apagar tudo"},4000);b.textContent="Toque de novo para apagar";return}
   clearTimeout(armado);armado=0;b.textContent="Apagar tudo";done.clear();parc={};saveParc();for(const k in notes)delete notes[k];save();saveNotes();atualizaCod();setMsg("Tudo apagado neste aparelho.")});
 
@@ -540,7 +578,7 @@ $("bible").innerHTML=Object.keys(BIBLES).map(k=>'<option value="'+k+'">'+BIBLES[
 $("bible").addEventListener("change",()=>mudarVersao($("bible").value));
 if(!storageOk)$("warn").hidden=false;
 $("evento").textContent=CFG.evento;$("credito").innerHTML=CFG.credito;
-ir("hoje");if(!escolha||!confirmado||Q.has("escolher"))mostrarEscolha();
+sincronizar();ir("hoje");if(!escolha||!confirmado||Q.has("escolher"))mostrarEscolha();
 </script>
 </body>
 </html>
