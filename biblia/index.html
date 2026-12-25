@@ -26,7 +26,7 @@
 :root{--cor:#B9D39B;--pad:20px;--sb:env(safe-area-inset-bottom,0px);
  --fundo:#fff;--cartao:#fff;--cartao2:#F4F4F4;--linha:#E3E3E3;--texto:#0B0B0B;--t2:#626262;--t3:#767676;--forte:#0B0B0B;--sobre:#fff;--corc:#4F6B2E;--ac:var(--corc);--sac:#fff;--pend:#CFCFCF;--trilho:#E9E9E9;color-scheme:light}
 body.esc{color-scheme:dark;--ac:var(--cor);--sac:#0B0B0B;--pend:rgba(255,255,255,.32);--trilho:rgba(255,255,255,.12);--fundo:#0B0B0B;--cartao:#151514;--cartao2:#222120;--linha:rgba(255,255,255,.13);--texto:#fff;--t2:rgba(255,255,255,.66);--t3:rgba(255,255,255,.52);--forte:var(--cor);--sobre:#0B0B0B}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+*{touch-action:manipulation;box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 html{font-size:17.5px;-webkit-text-size-adjust:100%}html,body{margin:0;height:100%}
 body{font-family:'Creato Display',system-ui,-apple-system,sans-serif;background:var(--fundo);color:var(--texto);overscroll-behavior-y:none;font-variant-numeric:tabular-nums}
 button,select,textarea,input{font-family:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
@@ -279,7 +279,8 @@ const KEY=CFG.chave+".done";
 let storageOk=true;
 try{localStorage.setItem(CFG.chave+".t","1");localStorage.removeItem(CFG.chave+".t");}catch(e){storageOk=false;}
 function load(){const s=new Set();try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(v))v.forEach(n=>{if(Number.isInteger(n)&&n>=1&&n<=N)s.add(n)});}catch(e){}return s}
-function save(){try{localStorage.setItem(KEY,JSON.stringify([...done].sort((a,b)=>a-b)));}catch(e){storageOk=false;$("warn").hidden=false;}avisar()}
+let contas={}; /* contas por livro, refeitas quando os dias lidos mudam */
+function save(){contas={};try{localStorage.setItem(KEY,JSON.stringify([...done].sort((a,b)=>a-b)));}catch(e){storageOk=false;$("warn").hidden=false;}avisar()}
 const $=id=>document.getElementById(id);
 const done=load();
 const NKEY=CFG.chave+".notes";
@@ -323,7 +324,7 @@ const CAPS={};LIVROS.forEach(l=>CAPS[l]={});
 days.forEach(x=>x.r.forEach(t=>{const p=parseRef(t),l=(p.num?"I".repeat(p.num)+" ":"")+p.ab,m=/^(\d+)(?::\d+)?(?:-(\d+)(:\d+)?)?$/.exec(p.rest||"1");
   const a=+m[1],z=m[3]||(m[2]&&!p.rest.includes(":"))?+m[2]:a;for(let c=a;c<=z;c++)(CAPS[l][c]=CAPS[l][c]||[]).push(x.n)}));
 const nomeLivro=l=>{const p=parseRef(l);return(p.num?p.num+" ":"")+(l==="Sl"?"Salmos":LIVRO[p.ab])};
-function lidos(l){const c=Object.values(CAPS[l]);return[c.filter(d=>d.every(n=>done.has(n))).length,c.length]}
+function lidos(l){if(contas[l])return contas[l];const c=Object.values(CAPS[l]);return contas[l]=[c.filter(d=>d.every(n=>done.has(n))).length,c.length]}
 function melhor(){let b=0,s=0;for(let n=1;n<=N;n++){s=done.has(n)?s+1:0;if(s>b)b=s}return b}
 function soma(ls){let a=0,b=0;ls.forEach(l=>{const r=lidos(l);a+=r[0];b+=r[1]});return[a,b]}
 const AT=LIVROS.filter(l=>!isNT(l+" 1")),NT=LIVROS.filter(l=>isNT(l+" 1"));
@@ -423,7 +424,6 @@ async function pedir(u,resta=1){const c=new AbortController(),t=setTimeout(()=>c
 const memo=new Map();
 function buscar(u){if(!memo.has(u)){if(memo.size>60)memo.delete(memo.keys().next().value);const p=pedir(u);memo.set(u,p);p.catch(()=>memo.delete(u))}return memo.get(u)}
 const trecho=(b,id)=>"bibles/"+b.id+"/passages/"+id+"?format=html&include_headings=true";
-function adiantar(){if(!LE)return;const p=seguinte(LE.n,LE.i);if(p<0)return;const ref=days[LE.n-1].r[p],b=BIBLES[(BIBLES[bible].sem||[]).includes(codigo(ref))?"NVI":bible];partes(ref).forEach(x=>buscar(trecho(b,x.id)).catch(()=>{}))}
 function limpo(h){const d=new DOMParser().parseFromString(h,"text/html");d.querySelectorAll("script,style,iframe,object,embed,link,form").forEach(e=>e.remove());d.querySelectorAll("*").forEach(e=>[...e.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)}));return d.body.innerHTML}
 function tamanho(){$("leitor").style.setProperty("--letra",letra+"px");$("l-menos").disabled=letra<=16;$("l-mais").disabled=letra>=30}
 /* próxima leitura do dia: a seguinte que ainda falta; em dia já lido, só avança */
@@ -439,13 +439,13 @@ async function carregar(){
   const eu=++pedido,ref=days[LE.n-1].r[LE.i],falta=(BIBLES[bible].sem||[]).includes(codigo(ref)),v=falta?"NVI":bible,b=BIBLES[v],ps=partes(ref);
   $("l-tx").innerHTML='<div class="l-esp" role="status" aria-label="Carregando"><i></i><i></i><i style="width:82%"></i><i></i><i style="width:64%"></i></div>';
   try{
-    const[tx,dir]=await Promise.all([Promise.all(ps.map(p=>buscar(trecho(b,p.id)))),buscar("bibles/"+b.id).catch(()=>({})),estilos()]);
+    const[tx]=await Promise.all([Promise.all(ps.map(p=>buscar(trecho(b,p.id)))),estilos()]);
     if(eu!==pedido||!LE)return;
     const tema=document.body.classList.contains("esc")?"dark":"light",um=ps.length===1;
     $("l-tx").innerHTML=(falta?'<p class="l-av">A '+bible+' não tem este livro. Aqui você lê na NVI.</p>':"")+tx.map((x,k)=>{const h=limpo(x.content);return(um||h.includes('class="cl')?"":'<h3 class="l-cap">Capítulo '+ps[k].c+'</h3>')+'<div class="l-txt'+(um?" so":"")+'" lang="'+b.lang+'" data-yv-sdk data-slot="yv-bible-renderer" data-yv-theme="'+tema+'">'+h+'</div>'}).join("")+'<p class="l-dir"></p>';
-    $("l-tx").querySelector(".l-dir").textContent=(dir.copyright||b.dir).trim();adiantar();
+    $("l-tx").querySelector(".l-dir").textContent=b.dir;
   }catch(e){if(eu!==pedido||!LE)return;
-    $("l-tx").innerHTML='<p class="l-av">'+(navigator.onLine?"Não consegui carregar o texto agora. Tente de novo em alguns instantes.":"Você está sem internet. O texto da Bíblia precisa de conexão para aparecer.")+' Se já leu na sua Bíblia, pode marcar e seguir pelo botão abaixo.</p><button class="btn vazado" type="button" id="l-denovo">Tentar de novo</button>'}
+    $("l-tx").innerHTML='<p class="l-av">'+(navigator.onLine?"O serviço da Bíblia está ocupado agora. Tente de novo em cerca de 5 minutos.":"Você está sem internet. O texto da Bíblia precisa de conexão para aparecer.")+' Se já leu na sua Bíblia, pode marcar e seguir pelo botão abaixo.</p><button class="btn vazado" type="button" id="l-denovo">Tentar de novo</button>'}
 }
 function esconderLeitor(){pedido++;const f=LE&&LE.foco,s=LE&&"[data-ler='"+LE.n+"-"+LE.i+"']";LE=null;$("leitor").hidden=true;$("app").inert=false;$("l-tx").innerHTML="";const a=f&&f.isConnected?f:document.querySelector(".view.on "+s);if(a)a.focus({preventScroll:true})}
 function fecharLeitor(){if($("leitor").hidden)return;esconderLeitor();sincHist()}
@@ -453,6 +453,7 @@ function fecharLeitor(){if($("leitor").hidden)return;esconderLeitor();sincHist()
 let voltando=false,hT=0;
 function deCima(){return SHEETS.find(i=>!$(i).hidden)||(!$("leitor").hidden?"leitor":!$("escolha").hidden&&escolha&&confirmado?"escolha":"")}
 function sincHist(){clearTimeout(hT);hT=setTimeout(()=>{if(voltando)return;const a=!!deCima(),h=!!(history.state&&history.state.camada);if(a&&!h)history.pushState({camada:1},"");else if(!a&&h){voltando=true;history.back()}},0)}
+document.addEventListener("dblclick",e=>e.preventDefault()); /* sem zoom no toque duplo; a pinça continua */
 addEventListener("popstate",()=>{if(voltando)voltando=false;else{const c=deCima();if(c==="leitor")esconderLeitor();else if(c==="escolha")fecharEscolha();else if(c)fechar()}sincHist()});
 if(history.state&&history.state.camada)history.replaceState(null,"");
 function avancar(){if(!LE||performance.now()-LE.t<300)return; /* toque duplo */
